@@ -1,0 +1,5 @@
+# Data hasil sesi pengujian
+data_sesi/
+
+# File input/output sementara
+last_io.txt

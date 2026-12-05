@@ -67,13 +67,11 @@
   #error "Aktifkan Tools > USB CDC On Boot > Enabled, lalu upload ulang."
 #endif
 
-// =====================================================
 // PENGATURAN WIFI
-// =====================================================
 // ESP32-C3 hanya mendukung WiFi 2.4 GHz.
 // Kalau memakai hotspot HP, pastikan band-nya 2.4 GHz (bukan 5 GHz).
-#define WIFI_SSID "pino es cup"
-#define WIFI_PASS "12345678"
+#define WIFI_SSID "SSID"
+#define WIFI_PASS "PASSWORD"
 
 #define HOST_NAME "flyingstick"   // mDNS: flyingstick.local
 #define TCP_PORT  3333            // port TCP server (GUI = client)
@@ -96,9 +94,7 @@
 // 1 = radio WiFi tidak tidur (latensi rendah, arus/panas lebih besar). 0 = modem sleep.
 #define WIFI_LOW_LATENCY 0
 
-// =====================================================
 // TIPE DATA (harus di atas semua fungsi, supaya prototipe otomatis Arduino IDE valid)
-// =====================================================
 struct LineBuf {
   char b[64];
   uint8_t n;
@@ -205,9 +201,7 @@ const char* resetReasonText(esp_reset_reason_t r) {
   }
 }
 
-// =====================================================
 // MPU6050
-// =====================================================
 bool mpuWrite(uint8_t reg, uint8_t val) {
   Wire.beginTransmission(MPU_ADDR);
   Wire.write(reg);
@@ -245,9 +239,7 @@ bool mpuRead(float acc[3], float gyr[3]) {
   return true;
 }
 
-// =====================================================
 // PWM / MOTOR
-// =====================================================
 bool pwmInit() {
 #ifdef PWM_NEW_API
   bool ok1 = ledcAttach(PIN_IN1, PWM_FREQ, PWM_BITS);
@@ -312,9 +304,7 @@ void setMotor(float u) {
   else setMotorRaw(-duty);
 }
 
-// =====================================================
 // SUDUT
-// =====================================================
 float wrap180(float a) {
   while (a > 180.0f) a -= 360.0f;
   while (a < -180.0f) a += 360.0f;
@@ -356,9 +346,7 @@ bool calibrate() {
   return true;
 }
 
-// =====================================================
 // PENYIMPANAN PARAMETER (flash / NVS)
-// =====================================================
 static Preferences prefs;
 
 // Dipanggil saat boot: pakai nilai terakhir dari GUI kalau ada dan valid.
@@ -413,9 +401,7 @@ void saveParams() {
   Serial.println("# PARAMETER TERSIMPAN");
 }
 
-// =====================================================
 // KOMUNIKASI (Serial + TCP memakai parser yang sama)
-// =====================================================
 static WiFiServer tcpServer(TCP_PORT);
 static WiFiClient tcpClient;
 static WiFiUDP udp;
@@ -681,9 +667,7 @@ void wifiService() {
   }
 }
 
-// =====================================================
 // SETUP
-// =====================================================
 void setup() {
   Serial.begin(115200);
   delay(500);
@@ -735,9 +719,7 @@ void setup() {
   Serial.printf("# PWM MIN ACTIVE: %d\n", PWM_MIN_ACTIVE);
 }
 
-// =====================================================
 // LOOP
-// =====================================================
 // Apakah telemetri T,... sedang harus dikirim lewat USB Serial?
 bool serialTelemetryActive() {
 #if SERIAL_TELEMETRY == 1
