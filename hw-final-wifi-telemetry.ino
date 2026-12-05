@@ -72,15 +72,15 @@
 // =====================================================
 // ESP32-C3 hanya mendukung WiFi 2.4 GHz.
 // Kalau memakai hotspot HP, pastikan band-nya 2.4 GHz (bukan 5 GHz).
-#define WIFI_SSID "SSID_WIFI"
-#define WIFI_PASS "PASSWORD_WIFI"
+#define WIFI_SSID "pino es cup"
+#define WIFI_PASS "12345678"
 
 #define HOST_NAME "flyingstick"   // mDNS: flyingstick.local
 #define TCP_PORT  3333            // port TCP server (GUI = client)
 #define UDP_PORT  3334            // port beacon IP untuk tombol Refresh di GUI
 
 // Isi 1 kalau ESP32-C3 Super Mini sulit konek WiFi (daya pancar diturunkan).
-#define WIFI_TX_LOW 0
+#define WIFI_TX_LOW 1
 
 // Telemetri T,... lewat USB Serial:
 //   0 = selalu mati,  1 = selalu nyala,  2 = OTOMATIS (nyala hanya saat GUI Serial menanyakan Q)
@@ -94,7 +94,7 @@
 #define SERIAL_POLL_TIMEOUT_MS 5000  // mode 2: telemetri mati jika tidak ada Q selama ini
 
 // 1 = radio WiFi tidak tidur (latensi rendah, arus/panas lebih besar). 0 = modem sleep.
-#define WIFI_LOW_LATENCY 1
+#define WIFI_LOW_LATENCY 0
 
 // =====================================================
 // TIPE DATA (harus di atas semua fungsi, supaya prototipe otomatis Arduino IDE valid)
@@ -634,6 +634,8 @@ void wifiService() {
   tCheck = ms;
 
   bool up = (WiFi.status() == WL_CONNECTED);
+  pinMode(8, OUTPUT);
+  digitalWrite(8, up ? LOW : ((millis() / 500) % 2));  // nyala tetap = WiFi OK, kedip = belum
 
   if (up && !wasUp) {
     Serial.printf("# WIFI OK, IP: %s\n", WiFi.localIP().toString().c_str());
