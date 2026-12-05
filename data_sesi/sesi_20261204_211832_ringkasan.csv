@@ -1,3 +1,0 @@
-boot,langkah,t_mulai_s,t_selesai_s,durasi_s,sudut_awal_deg,setpoint_deg,kp,ki,kd,ess_deg,os_persen,ts_s,tp_s,error_rms_deg,error_maks_deg,pwm_rata2_abs,pwm_maks_abs,jumlah_sampel
-1,1,1.642,29.964,28.322,3.240,0.000,0.9000,0.0500,0.7500,-3.128,1503.09,,23.120,6.399,48.700,692.3,1023,1409
-1,2,29.986,46.558,16.572,2.520,-1.000,0.9000,0.0500,0.7500,78.417,2239.49,,10.353,50.639,78.830,453.1,1023,827
