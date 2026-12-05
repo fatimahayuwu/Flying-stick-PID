@@ -18,7 +18,7 @@ Protokol (teks per baris):
                 # teks debug
 """
 """
-IP Pino Es Cup : 10.187.238.82  10.187.238.82
+IP Pino Es Cup : 10.235.247.82 // 10.127.90.82
 IP Aneh Tapi Sayang :  
 """
 import os
